@@ -75,7 +75,7 @@ def intrinsics_like(focal: float, input: torch.Tensor) -> torch.Tensor:
             actual_shape=list(input.shape),
             expected_shape=["B", "C", "H", "W"],
         )
-    if not math.isfinite(focal):
+    if not abs(focal) < math.inf:
         raise ValueCheckError(f"focal must be finite, got {focal}", actual_value=focal)
     if focal <= 0:
         raise ValueCheckError(f"focal must not be zero or negative, got {focal}", actual_value=focal)
